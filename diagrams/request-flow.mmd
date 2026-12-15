@@ -1,0 +1,18 @@
+flowchart LR
+    client([Client]) --> api[HTTP / CLI adapter]
+    api --> bus[[Message bus]]
+    bus --> orch{{Orchestrator}}
+    orch --> s0["Intake<br/><i>ingest</i>"]
+    s0 --> s1["Corpus Retrieval<br/><i>retrieve</i>"]
+    s1 --> s2["Double Quantization<br/><i>enrich</i>"]
+    s2 --> s3["Paged Optimizers<br/><i>enrich</i>"]
+    s3 --> s4["Activation Checkpointing<br/><i>enrich</i>"]
+    s4 --> s5["Ranking Cache<br/><i>cache</i>"]
+    s5 --> s6["NF4 Quantization<br/><i>score</i>"]
+    s6 --> s7["Low-Rank Adapters<br/><i>score</i>"]
+    s7 --> s8["Graceful Fallback<br/><i>fallback</i>"]
+    s8 --> s9["Access Policy<br/><i>policy</i>"]
+    s9 --> s10["Answer Assembly<br/><i>answer</i>"]
+    s10 --> out([Outcome: answer or abstain])
+    orch -.-> obs[(Metrics / traces / audit)]
+    orch -.-> store[(Run repository)]

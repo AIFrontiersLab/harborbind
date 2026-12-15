@@ -1,0 +1,68 @@
+{
+  "boxes": [
+    {
+      "detail": "Raw text data to be processed.",
+      "id": "1",
+      "label": "Input Text"
+    },
+    {
+      "detail": "Converts input text into tokens.",
+      "id": "2",
+      "label": "Tokenizer"
+    },
+    {
+      "detail": "4-bit frozen model that processes tokens in a forward pass.",
+      "id": "3",
+      "label": "Quantized Base Model"
+    },
+    {
+      "detail": "Injects trainable updates at specific transformer layers.",
+      "id": "4",
+      "label": "LoRA Adapters"
+    },
+    {
+      "detail": "Computes the loss from output logits.",
+      "id": "5",
+      "label": "Loss Calculation"
+    },
+    {
+      "detail": "Updates LoRA weights with gradients, managing memory between GPU and CPU.",
+      "id": "6",
+      "label": "Paged Optimizer"
+    }
+  ],
+  "flows": [
+    {
+      "from": "1",
+      "label": "Tokenization",
+      "to": "2"
+    },
+    {
+      "from": "2",
+      "label": "Tokens",
+      "to": "3"
+    },
+    {
+      "from": "3",
+      "label": "Hidden States",
+      "to": "4"
+    },
+    {
+      "from": "4",
+      "label": "Output Logits",
+      "to": "5"
+    },
+    {
+      "from": "5",
+      "label": "Backward Pass",
+      "to": "6"
+    },
+    {
+      "from": "6",
+      "label": "Gradient Updates",
+      "to": "4"
+    }
+  ],
+  "subtitle": "One concept. Three AI perspectives. One tested architecture.",
+  "title": "QLoRA Memory Lab"
+}

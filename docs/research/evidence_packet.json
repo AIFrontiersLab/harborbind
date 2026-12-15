@@ -1,0 +1,29 @@
+{
+  "concept_id": 12,
+  "concept_name": "QLoRA Memory Lab",
+  "disagreements": [],
+  "evidence": [
+    {
+      "claims": [
+        "Gradients pass through frozen 4-bit weights to update low-rank adapters.",
+        "The paper describes NF4, double quantization and paged optimizers.",
+        "The authors report fine-tuning a 65B model on one 48 GB GPU under their experimental conditions. This is a published result only."
+      ],
+      "id": "dettmers-2023-qlora",
+      "summary": "Dettmers et al. describe adapter training with a quantized base model.",
+      "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+      "url": "https://arxiv.org/abs/2305.14314"
+    },
+    {
+      "claims": [
+        "LoRA keeps pretrained weights fixed and trains low-rank matrices in transformer layers."
+      ],
+      "id": "hu-2021-lora",
+      "summary": "Hu et al. describe how LoRA reduces the number of parameters updated during adaptation.",
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "url": "https://arxiv.org/abs/2106.09685"
+    }
+  ],
+  "notes": "Attribute published findings to their authors. Local measurements are unavailable.",
+  "scope": "references"
+}

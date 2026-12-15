@@ -1,0 +1,30 @@
+flowchart LR
+  1["Input Text"]
+  2["Tokenizer"]
+  3["Quantized Base Model"]
+  4["LoRA Adapters"]
+  5["Loss Calculation"]
+  6["Paged Optimizer"]
+  1 -->|Tokenization| 2
+  2 -->|Tokens| 3
+  3 -->|Hidden States| 4
+  4 -->|Output Logits| 5
+  5 -->|Backward Pass| 6
+  6 -->|Gradient Updates| 4
+
+flowchart TB
+  subgraph happy [Happy path]
+    h_1["Input Text"]
+    h_2["Tokenizer"]
+    h_3["Quantized Base Model"]
+    h_4["LoRA Adapters"]
+    h_5["Loss Calculation"]
+    h_6["Paged Optimizer"]
+    h_1 --> h_2
+    h_2 --> h_3
+    h_3 --> h_4
+    h_4 --> h_5
+    h_5 --> h_6
+  end
+  fail["Failure / abstain"]
+  h_6 -.-> fail
